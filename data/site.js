@@ -1,147 +1,180 @@
 // ─────────────────────────────────────────────────────────────
 //  EDIT THIS FILE to update your portfolio.
 //  Every piece of text, link and project on the site lives here.
+//  Copy rules: plain and factual, no taglines, no unverified metrics.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "NWANKWO, EMMANUEL FRIDAY", // TODO: replace with your name
-  title: "Machine Learning Engineer | Statistician | AI & Data Science",
+  name: "Emmanuel Nwankwo",
+  legalName: "Nwankwo, Emmanuel Friday",
+  shortName: "Emmanuel",
+  role: ["Machine Learning Engineer", "& Statistician"],
   description:
-    "Portfolio of a Machine Learning Engineer and Statistician building machine learning solutions, data-driven applications, and predictive systems with Python.",
-  // Set this to your deployed URL (e.g. https://yourname.dev) for correct SEO/social links.
+    "Portfolio of Emmanuel Nwankwo, a machine learning engineer and statistician who builds models in Python and ships them as tools people can use.",
+  // TODO: set this to your deployed URL (e.g. https://emmanuelnwankwo.dev) for correct SEO/social links.
   url: "https://example.com",
+  // TODO: city and country, e.g. "Lagos, Nigeria". Leave "" to hide the hero pill.
+  location: "",
+  // TODO: path to a high-res portrait in /public, e.g. "/portrait.jpg".
+  // Leave "" to use the fallback hero (name marquee on a flat background).
+  portrait: "",
 };
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/#work" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-export const hero = {
-  badge: "Open to opportunities",
-  headline: "Building intelligent systems that solve real-world problems.",
-  subheadline: "Machine Learning Engineer | Statistician | AI & Data Science",
-  intro:
-    "I build machine learning solutions, data-driven applications, and predictive systems, turning raw data into tools people can actually use.",
-  roles: ["Statistician", "ML Engineer", "Data Scientist", "AI Engineer"],
-};
-
 export const about = {
-  heading: "Statistics meets machine learning.",
+  statement:
+    "I'm a statistician and machine learning engineer. I build models in Python and ship them as tools people can use.",
   paragraphs: [
-    "I come from a background in Statistics and Machine Learning, and I work primarily in Python on data analysis, predictive modeling, and applied machine learning.",
-    "I'm interested in using AI to solve real-world problems, and I focus on building practical machine learning solutions: starting from clean data and sound statistical thinking, and ending with something that works in a real product.",
-    "I'm currently building out my project portfolio and looking for opportunities in Machine Learning Engineering, AI Engineering, and Data Science.",
+    "My background is in statistics. I work mostly in Python on data analysis, predictive modelling and applied machine learning, starting from clean data and careful evaluation.",
+    "I'm building out a portfolio of end-to-end projects and looking for roles in machine learning engineering, AI engineering and data science.",
   ],
-  focus: [
-    { title: "Statistical foundation", text: "Careful data analysis, modeling, and evaluation." },
-    { title: "Applied ML", text: "Predictive models for recommendation, forecasting, and classification." },
-    { title: "Shipping to users", text: "Wrapping models in APIs and applications." },
+  // Leave a value as "" to hide that column.
+  facts: [
+    { label: "Based in", value: "" }, // TODO: same as site.location
+    { label: "Currently", value: "Building portfolio projects" },
+    { label: "Looking for", value: "ML / AI Engineer, Data Scientist roles" },
   ],
 };
 
 /*
   PROJECTS
   ─────────
-  These are project slots. Update each one as you build it.
-
-  status:   "planned" | "in-progress" | "completed"
-  github:   your repository URL, or "" to show a disabled "GitHub Repository" button
-  demo:     your live demo URL, or "" to show a disabled "Live Demo" button
-  highlights (optional): add real, verified results here once you have them,
-            e.g. ["RMSE of 0.87 on held-out test set"]. Leave empty until then.
+  status:    "planned" | "in-progress" | "completed"
+  slug:      URL for the case study page: /work/<slug>
+  year:      e.g. "2026"
+  thumbnail: 16:10 image in /public, e.g. "/work/movies.png", or "" for a placeholder
+  github / demo: URL, or "" to show nothing
+  caseStudy: each field is optional; empty fields are left out of the page.
+    problem:    what is being predicted or classified, and for whom
+    data:       source, size, features, cleaning steps (string or array of strings)
+    approach:   models tried, why the final one was chosen
+    evaluation: metric, validation method, result. Only measured results.
+    results:    optional table: { columns: [...], rows: [[...], ...] }
+    next:       what you would do next
 */
 export const projects = [
   {
+    slug: "movie-recommendation",
     title: "Movie Recommendation System",
     description:
-      "Personalized movie recommendations using user ratings, viewing behavior, and sentiment-based textual feedback.",
-    tech: ["Python", "Pandas", "Scikit-learn", "Machine Learning", "Recommendation Systems"],
+      "Personalised movie recommendations from user ratings, viewing behaviour and sentiment in written reviews.",
+    tech: ["Python", "Pandas", "Scikit-learn", "Recommendation Systems"],
     status: "planned",
+    year: "2026",
+    thumbnail: "",
     github: "",
     demo: "",
-    highlights: [],
+    caseStudy: {
+      problem: "",
+      data: "",
+      approach: "",
+      evaluation: "",
+      results: null,
+      next: "",
+    },
   },
   {
+    slug: "sales-forecasting",
     title: "Sales Forecasting",
     description:
-      "Forecasting future product sales and demand to help businesses make better inventory and operational decisions.",
-    tech: ["Python", "Pandas", "Time Series Analysis", "Machine Learning", "Forecasting"],
+      "Forecasting product sales and demand so a business can plan inventory and operations.",
+    tech: ["Python", "Pandas", "Time Series", "Forecasting"],
     status: "planned",
+    year: "2026",
+    thumbnail: "",
     github: "",
     demo: "",
-    highlights: [],
+    caseStudy: {
+      problem: "",
+      data: "",
+      approach: "",
+      evaluation: "",
+      results: null,
+      next: "",
+    },
   },
   {
+    slug: "fraud-detection",
     title: "Fraud Detection",
     description:
-      "Detecting suspicious transactions and identifying potentially fraudulent patterns using machine learning classification techniques.",
+      "Flagging suspicious transactions with classification models trained on heavily imbalanced data.",
     tech: ["Python", "Scikit-learn", "Classification", "Data Analysis"],
     status: "planned",
+    year: "2026",
+    thumbnail: "",
     github: "",
     demo: "",
-    highlights: [],
+    caseStudy: {
+      problem: "",
+      data: "",
+      approach: "",
+      evaluation: "",
+      results: null,
+      next: "",
+    },
   },
   {
+    slug: "ai-application",
     title: "AI Application",
     description:
-      "A practical AI-powered application that integrates a machine learning model into a user-facing product.",
-    tech: ["Python", "Machine Learning", "API", "FastAPI / Flask"],
+      "A machine learning model served behind an API and wrapped in a small user-facing app.",
+    tech: ["Python", "FastAPI", "Machine Learning", "REST API"],
     status: "planned",
+    year: "2026",
+    thumbnail: "",
     github: "",
     demo: "",
-    highlights: [],
+    caseStudy: {
+      problem: "",
+      data: "",
+      approach: "",
+      evaluation: "",
+      results: null,
+      next: "",
+    },
   },
 ];
 
-/*
-  SKILLS
-  ──────
-  Add or remove items freely. To keep things honest, the skills section shows
-  skills as plain tags with no proficiency bars or percentages.
-  `icon` must be one of: "code", "database", "brain", "wrench", "server".
-*/
+export const STATUS_LABELS = {
+  completed: "Completed",
+  "in-progress": "In progress",
+  planned: "Planned",
+};
+
 export const skills = [
-  { category: "Programming", icon: "code", items: ["Python"] },
-  {
-    category: "Data Science",
-    icon: "database",
-    items: ["Pandas", "NumPy", "Data Cleaning", "Exploratory Data Analysis"],
-  },
+  { category: "Programming", items: ["Python"] },
+  { category: "Data", items: ["Pandas", "NumPy", "Data Cleaning", "Exploratory Data Analysis"] },
   {
     category: "Machine Learning",
-    icon: "brain",
     items: [
       "Scikit-learn",
       "Regression",
       "Classification",
       "Recommendation Systems",
-      "Model Evaluation",
       "Feature Engineering",
+      "Model Evaluation",
     ],
   },
-  { category: "Tools", icon: "wrench", items: ["Git", "GitHub", "Jupyter Notebook"] },
-  {
-    category: "Deployment & Backend",
-    icon: "server",
-    items: ["Flask", "FastAPI", "REST APIs"],
-  },
+  { category: "Deployment", items: ["FastAPI", "Flask", "REST APIs"] },
+  { category: "Tools", items: ["Git", "GitHub", "Jupyter Notebook"] },
 ];
 
 /*
   CONTACT
-  ───────
-  Replace the placeholder values below. Anything still containing "your-" or
-  "example.com" is treated as a placeholder and shown as a disabled link.
-  Put your resume PDF in /public (e.g. public/resume.pdf) and keep resume: "/resume.pdf".
+  Anything still containing "your-" or "example.com" is treated as a placeholder
+  and hidden or shown as disabled.
 */
 export const contact = {
-  heading: "Let's build something.",
-  text: "I'm open to Machine Learning Engineer, AI Engineer, and Data Scientist opportunities. The best way to reach me is by email.",
+  heading: "Get in touch",
+  text: "I'm open to machine learning engineer, AI engineer and data scientist roles. Email is the fastest way to reach me.",
   github: "https://github.com/calvinnova1",
-  linkedin: "www.linkedin.com/in/emmanuel-nwankwo-0b330329b",
+  linkedin: "https://www.linkedin.com/in/emmanuel-nwankwo-0b330329b",
   email: "emmanuelcalvin266@gmail.com",
-  resume: "/resume.pdf",
+  resume: "/Nwankwo_Emmanuel_Friday_CV.pdf",
 };
