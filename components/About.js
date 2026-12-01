@@ -1,39 +1,34 @@
-import { BarChart3, Cpu, Rocket } from "lucide-react";
 import { about } from "@/data/site";
-import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
-
-const focusIcons = [BarChart3, Cpu, Rocket];
+import WordReveal from "./WordReveal";
 
 export default function About() {
-  return (
-    <section id="about" className="section" aria-labelledby="about-title">
-      <div className="container">
-        <SectionHeading index="01" label="About" title={about.heading} id="about-title" />
+  const facts = about.facts.filter((f) => f.value);
 
-        <div className="about-layout">
-          <Reveal className="about-copy">
+  return (
+    <section id="about" className="section" aria-labelledby="about-label">
+      <div className="container grid-12">
+        <p className="label col-label" id="about-label">
+          About
+        </p>
+        <div className="col-content">
+          <WordReveal text={about.statement} as="h2" className="statement" />
+
+          <div className="about-body">
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
-          </Reveal>
+          </div>
 
-          <ul className="focus-list">
-            {about.focus.map((f, i) => {
-              const Icon = focusIcons[i % focusIcons.length];
-              return (
-                <Reveal as="li" key={f.title} delay={i * 80} className="card focus-card">
-                  <span className="icon-tile" aria-hidden="true">
-                    <Icon size={20} />
-                  </span>
-                  <div>
-                    <h3>{f.title}</h3>
-                    <p>{f.text}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
+          {facts.length > 0 && (
+            <dl className="facts" style={{ "--cols": facts.length }}>
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </div>
     </section>

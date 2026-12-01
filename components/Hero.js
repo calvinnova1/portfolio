@@ -1,56 +1,41 @@
-import { ArrowRight, Mail } from "lucide-react";
-import { hero, contact } from "@/data/site";
-import { GithubIcon } from "./Icons";
-import { isRealLink } from "@/lib/links";
+import { MapPin } from "lucide-react";
+import { site } from "@/data/site";
+import Marquee from "./Marquee";
 
 export default function Hero() {
-  const githubReal = isRealLink(contact.github);
+  const hasPortrait = Boolean(site.portrait);
 
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="container hero-inner">
-        <p className="badge fade-in" style={{ animationDelay: "0ms" }}>
-          <span className="badge-dot" aria-hidden="true" />
-          {hero.badge}
-        </p>
-
-        <h1 id="hero-title" className="fade-in" style={{ animationDelay: "100ms" }}>
-          {hero.headline}
-        </h1>
-
-        <p className="hero-sub fade-in" style={{ animationDelay: "200ms" }}>
-          {hero.subheadline}
-        </p>
-
-        <p className="hero-intro fade-in" style={{ animationDelay: "300ms" }}>
-          {hero.intro}
-        </p>
-
-        <div className="hero-actions fade-in" style={{ animationDelay: "400ms" }}>
-          <a href="#projects" className="btn btn-primary">
-            View Projects <ArrowRight size={18} aria-hidden="true" />
-          </a>
-          {githubReal ? (
-            <a href={contact.github} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-              <GithubIcon /> GitHub
-            </a>
-          ) : (
-            <span className="btn btn-secondary is-disabled" aria-disabled="true">
-              <GithubIcon /> GitHub
-            </span>
-          )}
-          <a href="#contact" className="btn btn-ghost">
-            <Mail size={18} aria-hidden="true" /> Contact Me
-          </a>
+    <section id="top" className={`hero ${hasPortrait ? "has-portrait" : ""}`} aria-labelledby="hero-title">
+      {hasPortrait && (
+        <div className="hero-portrait">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={site.portrait} alt={`Portrait of ${site.name}`} fetchPriority="high" />
         </div>
+      )}
 
-        <ul className="role-chips fade-in" style={{ animationDelay: "500ms" }} aria-label="Roles">
-          {hero.roles.map((r) => (
-            <li key={r}>{r}</li>
+      {site.location && (
+        <p className="hero-location">
+          <MapPin size={16} aria-hidden="true" />
+          <span>{site.location}</span>
+        </p>
+      )}
+
+      <div className="container hero-meta">
+        <p className="hero-role">
+          {site.role.map((line) => (
+            <span key={line}>{line}</span>
           ))}
-        </ul>
+        </p>
+      </div>
+
+      <div className="hero-name">
+        <h1 id="hero-title">
+          <span className="sr-only">{site.name}</span>
+          <span aria-hidden="true">
+            <Marquee duration={45}>{site.name}</Marquee>
+          </span>
+        </h1>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <p>
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+          {site.name} · © {new Date().getFullYear()}
         </p>
         <a href="#top">Back to top ↑</a>
       </div>
