@@ -10,7 +10,7 @@ export const site = {
   shortName: "Emmanuel",
   role: ["Machine Learning Engineer", "& Statistician"],
   description:
-    "Portfolio of Emmanuel Nwankwo, a machine learning engineer and statistician who builds models in Python and ships them as tools people can use.",
+    "Emmanuel Nwankwo, a machine learning engineer and statistician who builds models in Python and ships them as tools people can use.",
   // TODO: set this to your deployed URL (e.g. https://emmanuelnwankwo.dev) for correct SEO/social links.
   url: "https://example.com",
   // TODO: city and country, e.g. "Lagos, Nigeria". Leave "" to hide the hero pill.
