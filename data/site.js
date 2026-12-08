@@ -13,7 +13,7 @@ export const site = {
   legalName: "Nwankwo Emmanuel Friday",
   role: "Statistician & Machine Learning Engineer",
   description:
-    "Emmanuel Nwankwo is a statistician and machine learning engineer in Enugu, Nigeria. He builds predictive models in Python and ships them as dashboards, APIs and data pipelines.",
+    "Emmanuel Nwankwo, a machine learning engineer and statistician in Enugu, Nigeria, who builds models in Python and ships them as tools people can use.",
   // TODO: set to the final domain for correct SEO and social previews.
   url: "https://portfolio-pied-iota-5g57b24msx.vercel.app",
   location: "Enugu, Nigeria",
