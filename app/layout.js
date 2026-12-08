@@ -1,72 +1,57 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-
-const roleTitle = "Machine Learning Engineer & Statistician";
+const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${roleTitle}`,
+    default: `${site.name} | ${site.role}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: ["Machine Learning Engineer", "Statistician", "Data Scientist", "AI Engineer", "Python", "Portfolio"],
+  keywords: ["Machine Learning Engineer", "Statistician", "Data Scientist", "Data Analyst", "Python", "Enugu", "Nigeria"],
   authors: [{ name: site.name }],
   openGraph: {
-    title: `${site.name} | ${roleTitle}`,
+    title: `${site.name} | ${site.role}`,
     description: site.description,
     url: site.url,
     siteName: site.name,
     type: "website",
+    images: [{ url: site.portrait, width: 810, height: 1080, alt: site.name }],
   },
   twitter: {
-    card: "summary",
-    title: `${site.name} | ${roleTitle}`,
+    card: "summary_large_image",
+    title: `${site.name} | ${site.role}`,
     description: site.description,
+    images: [site.portrait],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#111214" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f4" },
-  ],
+  themeColor: "#f3eee6",
 };
 
-// Runs before paint so the stored theme is applied without a flash.
-// Dark is the default; light only if the visitor chose it.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();`;
+// Before paint: flag JS (enables reveal styles) and skip the intro after the first view.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add("js");try{if(sessionStorage.getItem("seen"))d.classList.add("seen");sessionStorage.setItem("seen","1")}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    jobTitle: roleTitle,
-    url: site.url,
-    description: site.description,
-  };
-
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

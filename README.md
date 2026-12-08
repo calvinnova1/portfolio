@@ -1,107 +1,44 @@
-# ML Engineer Portfolio
+# Emmanuel Nwankwo, Portfolio
 
-A fast, accessible portfolio built with **Next.js (App Router)**, **React**, and plain CSS. All content lives in one file, so updating it never means touching components.
+Next.js (App Router) portfolio with a private **project management dashboard** at `/admin`, backed by Supabase (database, image storage and authentication). Hosted on Vercel.
 
-## Requirements
-
-- Node.js 20 or newer
-- npm (comes with Node)
-
-## Install and run
+## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+cp .env.example .env.local   # optional, see "Dashboard setup"
+npm run dev                  # http://localhost:3000
 ```
 
-Production build:
+Without Supabase keys the site runs from the built-in projects in `data/site.js`, and `/admin` shows setup steps.
 
-```bash
-npm run build
-npm run start
-```
+## Dashboard setup (one time)
 
-## Customize (everything is in `data/site.js`)
+1. Create a project at supabase.com.
+2. SQL editor: run `supabase/schema.sql`, then `supabase/seed.sql` (loads the current projects).
+3. Authentication → Users: add the owner's email and password. Authentication → Sign In / Providers: turn **off** "Allow new users to sign up".
+4. SQL editor: `insert into admins (email) values ('owner@email.com');`
+5. Project Settings → API: copy the URL and anon key into `.env.local` **and** Vercel → Settings → Environment Variables as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Redeploy.
 
-| What | Where in `data/site.js` |
-| --- | --- |
-| Name, role, SEO description, site URL, location, portrait | `site` |
-| About statement, paragraphs, facts row | `about` |
-| Projects and case studies | `projects` |
-| Skills | `skills` |
-| GitHub, LinkedIn, email, CV | `contact` |
+Then sign in at `/admin` to add, edit or delete projects, upload a cover image, set the status (Planned, In progress, Completed), and mark projects as featured (home page) or hidden. Changes go live immediately.
 
-### Still to fill in
+Security: row-level security lets anyone read published projects, but only emails in the `admins` table can write projects or upload images.
 
-- `site.url`: your deployed URL (used for SEO, sitemap and social previews).
-- `site.location` and the "Based in" fact in `about.facts`: city and country.
-- `site.portrait`: put a high-res portrait in `public/` (e.g. `public/portrait.jpg`) and set the path. It is shown in black and white. Leave it empty for the flat fallback hero.
-- Project `thumbnail`s (16:10 images in `public/`), `github`/`demo` links and `caseStudy` write-ups.
+## Editing copy
 
-Any link that is empty or still contains a placeholder (`your-`, `example.com`) is hidden or disabled, so nothing on the site points to a fake destination.
+Text that isn't a project (hero, services, FAQ, about, contact) lives in `data/site.js`. The portrait is `public/portrait.jpg`; the CV is in `public/`.
 
-### Projects and case studies
-
-Each project gets a row in the Work list and its own page at `/work/<slug>`:
-
-```js
-{
-  slug: "fraud-detection",
-  title: "Fraud Detection",
-  description: "...",
-  tech: ["Python", "Scikit-learn"],
-  status: "completed",          // "planned" | "in-progress" | "completed"
-  year: "2026",
-  thumbnail: "/work/fraud.png", // or "" for a placeholder
-  github: "https://github.com/you/fraud-detection",
-  demo: "",
-  caseStudy: {
-    problem: "...",
-    data: ["Source: ...", "Size: ...", "Cleaning: ..."], // string or list
-    approach: "...",
-    evaluation: "...",
-    results: { columns: ["Model", "F1"], rows: [["Logistic regression", "0.81"]] },
-    next: "...",
-  },
-}
-```
-
-Empty case-study fields are left off the page. If all of them are empty the page shows a short "write-up coming" note. Only add results you have actually measured.
-
-### Colors and theme
-
-Tokens live at the top of `app/globals.css`. Dark is the default; `[data-theme="light"]` overrides it. The visitor's choice is stored in `localStorage` and applied before paint.
-
-## Project structure
+## Structure
 
 ```
-app/
-  layout.js            Metadata, Geist fonts, theme script, skip link
-  page.js              Home page composition
-  work/[slug]/page.js  Static case study pages
-  globals.css          Design tokens and all styles
-  robots.js, sitemap.js, icon.svg
-components/
-  Navbar.js            Pill nav, theme toggle, full-screen mobile menu
-  Hero.js              Portrait (optional), name marquee, role, location pill
-  About.js             Statement with scroll word reveal, facts row
-  Playground.js        Canvas demo: linear regression and k-means in plain JS
-  Projects.js          Work list with status filter
-  ProjectCard.js       One numbered work row
-  Skills.js  Contact.js  Footer.js
-  ThemeToggle.js  Marquee.js  WordReveal.js  CopyButton.js  Thumb.js  Icons.js
-data/site.js           All editable content
-lib/links.js           Placeholder-link detection
-public/                Static files (CV, portrait, thumbnails)
+app/(site)/          Public pages: home, /work, /work/[slug], /about
+app/admin/           Dashboard: login, project list, new/edit forms, server actions
+components/          UI (Header, Footer, WorkCard, Cover, SiteEffects, …)
+components/admin/    Dashboard UI (ProjectForm, LoginForm, Gate, …)
+lib/projects.js      Reads projects from Supabase, falls back to data/site.js
+lib/supabase/        Supabase clients (public, server/session, browser)
+supabase/            schema.sql and seed.sql
+proxy.js             Refreshes the admin session cookie
 ```
 
-## Deploy
-
-The easiest option is [Vercel](https://vercel.com): push the project to GitHub, import the repository, and deploy. Remember to set `site.url` in `data/site.js` to your final domain.
-
-## Accessibility and performance notes
-
-- Flat dark and light themes, visible focus rings, skip-to-content link.
-- Mobile menu is a keyboard-operable dialog that closes on `Escape` and returns focus.
-- The marquee, word reveal and hover effects are disabled under `prefers-reduced-motion`.
-- The playground canvas has a live text summary of the current model for screen readers.
+Projects without an image get a generated cover that matches the subject (graph, time series, matrix, pipeline).
